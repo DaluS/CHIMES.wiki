@@ -8,7 +8,4 @@
 **INTRO**
 * [Tutorial_Sensitivity](https://github.com/DaluS/CHIMES/wiki/Tutorial_Sensitivity)
 * [TUTORIAL](https://github.com/DaluS/CHIMES/wiki/TUTORIAL)
-
-**INTRO**
-* [Tutorial_Sensitivity](https://github.com/DaluS/CHIMES/wiki/Tutorial_Sensitivity)
-* [TUTORIAL](https://github.com/DaluS/CHIMES/wiki/TUTORIAL)
+S
