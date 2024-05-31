@@ -1,6 +1,7 @@
 **CHIMES**
 
 * [Home](https://github.com/DaluS/CHIMES/wiki)
+* [Faqs](https://github.com/DaluS/CHIMES/FAQs)
 
 **INTRO**
 
