@@ -16,14 +16,23 @@ There are four levels of users; each new level empowers you with more tools:
 4. **Developer**: first, thank you! You can explore the `chimes` folder and modify its content. You can explore the [Issues](https://github.com/DaluS/CHIMES/issues), transform model supplements into general methods. 
 
 ## Another dynamical system library? 
+The advantages of CHIMES over other architectures include:
 
-Many libraries of model simulations exist already. CHIMES architecture brings new elements that facilitate the creation and exploration of complex models
-* Models files are extremely flexible, can be very short for prototyping, and include external models coupling or intermediate calculations in their creation. 
-* Model files interact with each other if needed to structure easily complex models or insist on one modification. They find undefined information for their field in a shared library 
-* The structure is made to solve tensors for each field: it is easy to distribute parameter values, multiple regions, and multiple agent dynamics at low computational costs. 
-* Multiple analysis toolboxes and plots are made specifically for the architecture, making the contributions scaling easily
-* Simulations are highly interactive allowing "user endogenisation" and gamification of models. 
-* The library is fully open-source
+* **Flexibility of Model Files:**
+  CHIMES model files are exceptionally flexible, accommodating concise prototypes and more complex structures involving external model coupling or intermediate calculations. This adaptability allows for efficient and dynamic model creation.
+* **Interactive Model Interaction:**
+  Model files in CHIMES can interact with each other, facilitating the structuring of complex models or emphasizing specific modifications. They can also access undefined information from a shared library, fostering collaborative development.
+* **Efficient Tensor Solving:**
+  CHIMES is structured to solve tensors for each field, enabling easy distribution of parameter values, handling multiple regions, and managing multiple-agent dynamics at a low computational cost. Considerable efficiency is achieved through this approach.
+* **Specialized Analysis Toolboxes:**
+  CHIMES offers multiple analysis toolboxes and plots specifically tailored for the architecture. These tools contribute to scalable and effective model analysis.
+* **Highly Interactive Simulations:**
+  Simulations in CHIMES are highly interactive, allowing for "user endogenisation" and gamification of models. Users can actively participate in the simulation process, contributing to a more engaging and dynamic modeling experience.
+* **Fully Open-Source:**
+  CHIMES is fully open-source, emphasizing transparency, collaboration, and community contributions. This open nature encourages users to explore, modify, and contribute to the library's continuous development.
+
+In summary, CHIMES is a versatile and interactive dynamical system library, offering unique features that simplify model creation, analysis, and user engagement.
+
 
 ## What is the library composed of? 
 
