@@ -31,5 +31,6 @@ display(HTML('<script type="text/javascript" async src="https://cdnjs.cloudflare
 
 This cell will typically improve your dataframes and matplotlib outputs
 
+Now your dataframe output should look like
 ![image](https://github.com/DaluS/CHIMES/assets/11523050/9692c7fd-c4d7-4f09-8fe6-96f9c048d9b0)
 _You can filter using search, order by column ascending and descending order as well as explore multiple pages_
