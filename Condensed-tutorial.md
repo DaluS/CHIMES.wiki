@@ -1,4 +1,5 @@
 You can check [this file](https://github.com/DaluS/CHIMES/blob/devel/docs/Tutorials/00_Condensed_Tutorial.ipynb), which is the `.ipynb` version of it! 
+It will have much better output format with interactive tables and graphs
 
 ## get methods
 
@@ -8,11 +9,34 @@ chimes (chm) has multiple methods to explore what is available. Typically with `
 ```python
 chm.get_available_models() # List of available models
 ```
-| Name     | Age | Gender |
-|----------|-----|--------|
-| John     | 30  | Male   |
-| Sarah    | 25  | Female |
-| Michael  | 35  | Male   |             
+
+|                          | Folder                   | Short Documentation                                                          | Keywords                                                                              | Preset                                                         | Local file   |
+|:-------------------------|:-------------------------|:-----------------------------------------------------------------------------|:--------------------------------------------------------------------------------------|:---------------------------------------------------------------|:-------------|
+| CHI                      | Core                     | Human-Capital Instability: Causal core                                       | []                                                                                    | ['default']                                                    | False        |
+| Climate_3Layers          | Core                     | This is a 3-Layer CLimate model, that gives temperature anomaly.             | ['Climate', 'Module', 'Emission', 'Temperature']                                      | ['default', 'dirac']                                           | False        |
+| GK                       | Core                     | Goodwin-Keen model: savings-investment dynamics with                         | ['Goodwin', 'Toy-model', 'Debt', 'Crises']                                            | ['default', 'debtcrisis', 'debtstabilisation']                 | False        |
+| E-CHIMES                 | ECHIMES                  | Economic Core for multisectoral models                                       | []                                                                                    | ['Goodwin', '2Goodwin', '5Goodwin', 'SimpleBi', 'SimpleTri']   | False        |
+| E-CHIMES0                | ECHIMES\NotIncorporated  | Economic Core for multisectoral models                                       | []                                                                                    | ['Goodwin', '2Goodwin', '5Goodwin', 'SimpleBi', 'SimpleTri']   | False        |
+| _CESprod                 | ECHIMES\NotIncorporated  | Transform production function to a CES                                       | []                                                                                    | ['preset0']                                                    | False        |
+| Attractor1D              | EXAMPLES                 | Stochastic movement in a two-relative equilibrium potential                  | ['stochastic', 'Documentation', '']                                                   | []                                                             | False        |
+| Goodwin_example          | EXAMPLES                 | A Goodwin model of an economy. Independant model file                        | ['Tutorial', 'Documentation', 'Goodwin', 'Economics', 'Oscillations', 'Monosectoral'] | ['startatequilibrium', 'Farfromequilibrium', 'Parrallel runs'] | False        |
+| Goodwin_example_short    | EXAMPLES                 | Goodwin model with minimal formalism                                         | []                                                                                    | []                                                             | False        |
+| Lorenz_Attractor         | EXAMPLES                 | Lorenz Chaotic Attractor: Butterfly effect!                                  | ['stochastic', 'Documentation', 'chaos', 'attractor']                                 | ['Canonical example', 'BeginEQ1']                              | False        |
+| PDE-Diffusion            | EXAMPLES                 | Spatial Diffusion Dynamics using Partial differential equations              | ['PDE', 'Phyics', 'Tutorial']                                                         | ['Basic']                                                      | False        |
+| TUTORIAL                 | EXAMPLES                 | Highly commented Template to write your model. This is the short description | ['a list of relevant elements for classification', 'Documentation', 'Tutorial']       | ['preset0']                                                    | False        |
+| _EXTERNALCOUPLING        | Extension                | Homemade API for external coupling, on a dummy model                         | []                                                                                    | ['preset0']                                                    | False        |
+| GEMMES_Coping2018        | Gemmes                   | GEMMES 2018 : GK + Climate                                                   | []                                                                                    | ['BAU', 'BAU_DAM', 'TRANSITION']                               | False        |
+| 3Capital                 | ICED                     | Energy (Green-Brown) + Output (Grey) Capital model with market allocation    | ['module', 'capital', 'investment', 'decarbonation']                                  | ['default']                                                    | False        |
+| ICED                     | ICED                     | Inequality-Carbon-Energy-Dynamics                                            | ['module', 'capital', 'investment', 'decarbonation']                                  | ['default']                                                    | False        |
+| Aizawa_Attractor         | Miscellaneous            | Aizawa Chaotic Attractor                                                     | ['stochastic', 'Documentation', 'chaos', 'attractor']                                 | ['plots']                                                      | False        |
+| Halvorsen_Attractor      | Miscellaneous            | Halvorsen Chaotic Attractor                                                  | ['stochastic', 'Documentation', 'chaos', 'attractor']                                 | ['plots']                                                      | False        |
+| Rossler_Attractor        | Miscellaneous            | Rossler Chaotic Attractor                                                    | ['stochastic', 'Documentation', 'chaos', 'attractor']                                 | ['plots']                                                      | False        |
+| stochastic               | Miscellaneous            | Stochastic dynamics                                                          | []                                                                                    | ['Onevar', '10']                                               | False        |
+| _EXTERNALCOUPLING_Matter | Miscellaneous            | Template to write your model. This is the short description                  | []                                                                                    | ['preset0']                                                    | False        |
+| Agents_Vicsek            | Miscellaneous\Agents     | Movement synchronization                                                     | []                                                                                    | ['synchronisation', 'TooNoisy', 'LowSync']                     | False        |
+| DoublePendulum           | Miscellaneous\Attractors | Double Uniform Pendulum Chaotic Dynamics                                     | []                                                                                    | ['default']                                                    | False        |
+| PDE-Waves                | Spatial                  | Wave propagation with convection and diffusion in 1D                         | []                                                                                    | ['Basic']                                                      | False        |
+
 
 ```python
 chm.get_model_documentation('Lorenz_Attractor') # more documentation
