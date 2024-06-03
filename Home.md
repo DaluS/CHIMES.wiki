@@ -1,4 +1,4 @@
-# Editing Welcome to the CHIMES wiki!
+# Welcome to the CHIMES wiki!
 
 <p align="center">
   <img src="https://github.com/DaluS/CHIMES/assets/11523050/59cb2a80-107f-401c-95f4-c1e16933c086" alt="LOGO" width="600"/>
