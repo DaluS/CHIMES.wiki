@@ -1,6 +1,6 @@
-A model in a reduction of the universe into a simplified system, which is easier to understand and test changes than the reality. That system is composed of two entities : 
+A model in a reduction of the universe into a simplified system, which is easier to understand and test changes than reality. That system is composed of two entities : 
 * Fields, that are quantities relevant in the universe (temperature, age, GDP, prices...)
-* Logics, that defines how each fields are linked to each others. Those logics are often mathematical equations. To each field is associated a logic, that will connect it to other fields. 
+* Logics, which defines how each fields are linked to each other. Those logics are often mathematical equations. To each field is associated a logic, that will connect it to other fields. 
 
 In consequence, a model is a web of fields connected to each others. 
 
