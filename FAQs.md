@@ -1,14 +1,18 @@
-## When will 1.0 be available ? 
+## When will 1.0 be available? 
 
-When the following steps has been accomplished
-* astropy units incorporated
+When the following steps have been accomplished
+* Astropy units incorporated
 * New plots documented
 * Config files improved 
 * Fields library management
 
-## What a weird name !
+## What a weird name!
 
 There are some reasons behind this; [you can read them here!](https://github.com/DaluS/CHIMES/wiki/Why-this-name-%3F) 
+
+## No readthedocs? 
+
+For now, no, because Sphinx and the documentation generator do not work well with Chimes workflow. It will be improved later (if you want to help, please do!). Every function is well documented and named, and the library has multiple tutorials that you can find in the wiki or in `docs/tutorial`. 
 
 ## What should I look at to master the library? 
 There are four levels of users; each new level empowers you with more tools: 
