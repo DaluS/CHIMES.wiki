@@ -6,7 +6,9 @@ When the following steps has been accomplished
 * Config files improved 
 * Fields library management
 
+## What a weird name !
 
+There are some reasons behind this; [you can read them here!](https://github.com/DaluS/CHIMES/wiki/Why-this-name-%3F) 
 
 ## What should I look at to master the library? 
 There are four levels of users; each new level empowers you with more tools: 
