@@ -54,6 +54,8 @@ In summary, CHIMES is a versatile and interactive dynamical system library, offe
 ![image](https://github.com/georgetown-ejp/CHIMES/assets/11523050/22286361-1d5e-48c3-9d6c-d3179eb27515)
 
 
+## What license is used? 
 
+The [MIT License](https://github.com/DaluS/CHIMEs?tab=MIT-1-ov-file) is a permissive open-source license widely used for software projects. It allows users to freely use, modify, distribute, and sublicense the software. Users must only include the original copyright notice and license disclaimer in their derivative works. The MIT License is highly compatible with other licenses, making it suitable for commercial and non-commercial projects. It provides developers with the flexibility to use the software in various ways while ensuring a level of legal protection and clarity for all parties involved.
 
-# The rest will be uploaded later ! 
+# The rest will be uploaded later! 
