@@ -58,7 +58,7 @@ This function loads the library of fields and, if exploreModels is True, all fie
 chm.get_available_fields(exploreModels=True) 
 ```
 
-## Config
+### Config
 
 The config element contains customization elements for the library, for you to change its global behavior, folders, verbose, warning, accepted entries... It is not something you should modify first but that should remain accessible.  
 * To know more about the config variables, their current values, their possible values, utse `chm.get_available_config()` or `config.get()`
