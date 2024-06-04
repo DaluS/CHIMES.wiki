@@ -6,7 +6,7 @@
 
 **Main Pages**
 
-* [Installation] (https://github.com/DaluS/CHIMES/wiki/Installation)
+* [Installation](https://github.com/DaluS/CHIMES/wiki/Installation)
 * [Basics](https://github.com/DaluS/CHIMES/wiki/BASICS)
 * [Exploration](https://github.com/DaluS/CHIMES/wiki/Exploring-CHIMES-libraries-and-the-Hub-%3A-get-methods)
 * [Plots](https://github.com/DaluS/CHIMES/wiki/Plots)
