@@ -7,6 +7,7 @@
 * If you are a Chrome browser user, you can add [this extension](https://chromewebstore.google.com/detail/wiki-search-for-github/gdifdhnjmjaidbajhapmbcbnoocoeooc?pli=1) to search in the wiki.
 * When exploring the code, always use `?` and `tab` (help and autocompletion) to know what is in each element. The methods often use the same `get`, `set`, and `calculate` conventions for method names.
 
+## Main wiki pages
 * To install the library, check [this page](https://github.com/DaluS/CHIMES/wiki/Installation)
 * For all general questions, you can check [this page](https://github.com/DaluS/CHIMES/wiki/FAQs) 
 * The basic method to explore the library, run a model and play with it is succinctly described here [Basics](https://github.com/DaluS/CHIMES/wiki/BASICS)
