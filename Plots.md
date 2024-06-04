@@ -1,5 +1,5 @@
 **Table of contents**<a id='toc0_'></a>    
-- [Introduction: Networks](#toc1_1_)    
+
   - [What plots are accessible in the system ?](#toc1_2_)    
   - [Implict plot access: hub.plot, hub.plot_preset, hub.supplements...](#toc1_3_)    
   - [Illustration plot by plot](#toc1_4_)    
