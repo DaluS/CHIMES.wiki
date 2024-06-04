@@ -14,7 +14,7 @@
     - [Getting fields according to criteria](#getting-fields-according-to-criteria)
     - [Multi-region, Multi-agent, Multi-sector dimensions](#multi-region-multi-agent-multi-sector-dimensions)
     - [Getting values in most cases](#getting-values-in-most-cases)
-      - [Dataframe approach](#dataframe-approach)
+    - [Dataframe approach](#dataframe-approach)
   - [Decorators](#decorators)
 
 
