@@ -159,3 +159,45 @@ chm.Plots.XYZ(hub,'employment','omega','d')
 ![image](https://github.com/DaluS/CHIMES/assets/11523050/acf5982c-e494-4783-a003-9e64125b710f)
 ![image](https://github.com/DaluS/CHIMES/assets/11523050/de57f154-a77e-496e-a66f-25bbd181e81f)
 
+```python
+### Multiples random shocks
+
+import numpy as np
+hub=chm.Hub('Goodwin_example',verb=False)
+
+################################
+currentvalues = {
+    'delta':0.05,
+    'nu':3,
+    'alpha':0.02,
+    'n':0.025,
+}
+
+stepmaxsize = 10
+stepminsizse = 1
+
+relativevariation = 0.1
+
+################################
+
+itot=0
+while 1:
+    morestep = np.random.randint(stepminsizse,stepmaxsize)
+    itot+=morestep
+    if itot > 998:
+        break
+    else:
+        hub.run(steps=morestep,verb=False)
+
+    for k,v in currentvalues.items():
+        currentvalues[k]*= np.random.normal(1,relativevariation)
+
+    hub.set_fields(**currentvalues,
+                   noreset=True,verb=False)
+
+hub.run()
+hub.plot(filters_units=['','Units','y'],
+         title='Chocs')
+chm.Plots.XY(hub,'omega','employment',title='Chocs')
+```
+![image](https://github.com/DaluS/CHIMES/assets/11523050/c3dcef97-63a3-428e-988f-ea8df1de02c2)
