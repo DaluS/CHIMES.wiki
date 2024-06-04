@@ -165,5 +165,69 @@ Depending on your level, we recommend the following:
 * **modeller** should know `hub.get_supplements`, `hub.dflags`, `hub.dfunc_order`, 
 * **power-user** should know `hub.dmodel`
 
+#### Method by method
+
+```python
+hub.get_summary()
+```
+
+Gives you a text version of everything in the model
+
+```
+############################################################
+####################      SUMMARY       ####################
+############################################################
+Model       : Lorenz_Attractor
+Lorenz Chaotic Attractor: Butterfly effect!
+File        : c:\Users\Paul Valcke\Documents\GitHub\CHIMES\tests\..\models\EXAMPLES\_model_Lorenz_Attractor.py
+#################### Fields ####################
+statevar        002 ['distance1', 'distance2']
+differential    004 ['x', 'y', 'z', 'time']
+parameters      004 ['lor_sigma', 'lor_rho', 'lor_beta', 'Nprod']
+#################### Presets ####################
+     Canonical example  : Chaotic attractor around two equilibrium, for those parameter values
+          BeginEQ1      : Begins at the first equilibrium
+#################### Flags ####################
+run            : [0, 0]
+cycles         : False
+sensitivity    : False
+derivative     : False
+convergence    : False
+multisectoral  : False
+multiregional  : False
+Parrallel      : False
+reinterpolated : False
+#################### Time vector ####################
+Tsim                100                 Total simulated time
+Tini                0                   Initial time for simulations
+dt                  0.1                 solver timestep
+nt                  1000                Number of timestep
+#################### Dimensions ####################
+nx                  1                   Number of system in parrallel
+nr                  1                   Number of regions interconnected
+Nprod               1                   Name of productive sectors
 
 
+############################################################
+####################       fields       ####################
+############################################################
+ 
+Model param.   sector         value          units          group          definition     
+-------------  -------------  -------------  -------------  -------------  -------------  
+lor_sigma                     10.000                                       Prandtl number 
+lor_rho                       28.000                                       Rayleigh number
+lor_beta                      2.667                                        Geometric factor
+
+differential  sector  source                  initial    units  definition                        comment                Auxilliary
+------------  ------  ----------------------  -------    -----  --------------------------------  ---------------------  ----------
+x                     lor_sigma * (y - x),    0.200             rate of convection                reduced-form dynamics  False     
+y                     x * (lor_rho - z) - y,  0.130             horizontal temperature variation  reduced-form dynamics  False     
+z                     x * y - lor_beta * z,   0.210             vertical temperature variation    reduced-form dynamics  False     
+time                  1.,                     0.000      y      Time vector                       dt/dt=1, time as ODE   True      
+
+statevar   sector  source                                                                                                      initial    units      definition  comment                        Auxilliary
+---------  ------  ----------------------------------------------------------------------------------------------------------  -------    ---------  ----------  -----------------------------  ----------
+distance1          np.sqrt((x-np.sqrt(lor_beta*(lor_rho-1)))**2 + (y-np.sqrt(lor_beta*(lor_rho-1)))**2 + (z-(lor_rho-1))**2),  29.260     undefined              distance to the equilibrium 1  True      
+distance2          np.sqrt((x+np.sqrt(lor_beta*(lor_rho-1)))**2 + (y+np.sqrt(lor_beta*(lor_rho-1)))**2 + (z-(lor_rho-1))**2),  29.451     undefined              distance to the equilibrium 2  True      
+==============================
+```
