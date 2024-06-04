@@ -167,11 +167,13 @@ Depending on your level, we recommend the following:
 
 #### Method by method
 
+##### Summary
+
 ```python
 hub.get_summary()
 ```
 
-Gives you a text version of everything in the model
+Gives you a text version of everything in the model. Here is an example of the model ["Lorenz Attractor"](https://github.com/DaluS/CHIMES/blob/devel/models/EXAMPLES/_model_Lorenz_Attractor.py)
 
 ```
 ############################################################
