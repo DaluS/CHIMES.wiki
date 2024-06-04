@@ -364,11 +364,62 @@ When you deal with multiple regions, coupling between dimensions, and multiple a
 ```python
 hub.get_dimensions()
 ```
-
-```
 |       | definition                       |   size | named list   | Impact in the model                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|:------|:---------------------------------|-------:|:-------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|:------|:---------------------------------|-------:|:-------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Nprod | Name of productive sectors       |      1 | ['MONO']     | ['D', 'V', 'K', 'p', [...], 'Cpond'] |
 | nx    | Number of system in parrallel    |      1 | ['']         | All fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | nr    | Number of regions interconnected |      1 | ['']         | All fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
 ```
+hub.get_multisectoral()
+```
+
+#### Getting values in most cases
+
+You can get a dictionary of values with `dvalue` if you do not need the multisectoral properties. 
+If you have multiple regions of a parallel system you can slice only the one you want with `nx = index, region = index`
+
+```python
+values = hub.get_dvalues(idx=0,         # By default idx=0
+                         Region=0,      # By default region=0
+                         params=False   # If True, return parameters too, otherwise only time evolving quantities
+                         )
+print('type',type(values))
+for k,v in values.items():
+    print(k,np.shape(v))
+```
+
+##### Dataframe approach
+
+You can also access the values as a dataframe, that reshapes the dfields structure.
+```python
+hub.get_dataframe().transpose()
+```
+
+#### Decorators
+
+Those variables are not shaped for user readability but can still be accessed. Those are protected and thus cannot be modified directly. 
+You can modify the element by adding _ before its name if you know what you're doing
+
+```python
+hub.dflags # status of the model
+```
+Will typically have as output 
+```
+{'run': [0, 0],
+ 'cycles': False,
+ 'sensitivity': False,
+ 'derivative': False,
+ 'convergence': False,
+ 'multisectoral': True,
+ 'multiregional': False,
+ 'Parrallel': False,
+ 'reinterpolated': False}
+```
+
+```python
+hub.dfunc_order # all the order of variable resolutions
+hub.dmisc # miscelaneous information
+hub.dmodel # What is read from the model file
+```
+
