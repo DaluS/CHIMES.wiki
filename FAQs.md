@@ -53,6 +53,21 @@ In summary, CHIMES is a versatile and interactive dynamical system library, offe
 
 ![image](https://github.com/georgetown-ejp/CHIMES/assets/11523050/22286361-1d5e-48c3-9d6c-d3179eb27515)
 
+## What is the data format behind ? 
+
+
+One of the big advantage of using CHIMES is its internal data structure which allow fast prototyping and computations, coupling, disaggregation, spatialisation, and parrallel run with low efforts. 
+Under the hood of the `Hub`, CHIMES is allocating a numpy array to each field of the system. Those array are multidimensional:
+* dimension 0 is time evolution, of size `nt`
+* dimension 1 is parrallel system, of size `nx`
+* dimension 2 is regional system, of size `nr`
+* dimension 3 is fist multisectoral dimension, the size name given in the model file
+* dimension 4 is the second multisectoral dimension (typically for sectoral coupling), the size name given in the model file
+Parameters bypass the time evolution dimension. 
+
+![image](https://github.com/DaluS/CHIMES/assets/11523050/1c4b7ae4-e0b8-4b77-b209-39c0b5ff8211)
+
+
 
 ## What license is used? 
 
