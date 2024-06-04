@@ -165,9 +165,7 @@ Depending on your level, we recommend the following:
 * **modeller** should know `hub.get_supplements`, `hub.dflags`, `hub.dfunc_order`, 
 * **power-user** should know `hub.dmodel`
 
-#### Method by method
-
-##### Summary
+#### Summary
 
 ```python
 hub.get_summary()
@@ -232,4 +230,126 @@ statevar   sector  source                                                       
 distance1          np.sqrt((x-np.sqrt(lor_beta*(lor_rho-1)))**2 + (y-np.sqrt(lor_beta*(lor_rho-1)))**2 + (z-(lor_rho-1))**2),  29.260     undefined              distance to the equilibrium 1  True      
 distance2          np.sqrt((x+np.sqrt(lor_beta*(lor_rho-1)))**2 + (y+np.sqrt(lor_beta*(lor_rho-1)))**2 + (z-(lor_rho-1))**2),  29.451     undefined              distance to the equilibrium 2  True      
 ==============================
+```
+
+#### Field properties
+
+`hub.get_fieldproperties` also allows you to create a data frame version and search the system when using tables. 
+
+```python
+hub.get_fieldsproperties()
+```
+
+#### Field properties, as a network
+
+As we said, a model is a web of fields linked by equations. We can thus represent it as such and interact with it. 
+The `get_Network()` method allows the customization of the representation.
+
+You can hover over each nodes to get more information about its properties and dependencies. 
+
+```python
+hub.get_Network(auxilliary=True)
+```
+
+Will for example, give: 
+![image](https://github.com/DaluS/CHIMES/assets/11523050/ee749fd6-86ad-4225-afe0-f1e308532c4a)
+
+#### See the presets and supplements
+
+Presets are a set of values for the system given by the model author that allows one specific run and the display of a specific system behaviour (quantitative or qualitative). They are often associated with one series of plots that show it. They can be loaded into the hub using `set_preset(presetname)`. To see the presets, use `hub.get_preset`, or read `hub.get_summary()` or even `chm.get_model_documentation`
+
+Supplements are functions that ease the use of a specific model and thus are associated with it, either for the analyses, setting fields, or plots. They can be accessed using `hub.get_supplements` or `get_model_documentation`. They can be then used with `hub.supplements[supplementname](arguments_of_the_function)`
+
+```python
+presets = hub.get_presets('list') # Return a list of the presets
+print('preset list',presets)
+dpresets = hub.get_presets('dict') # Return a dictionary of the presets with theirdescription
+print('preset_dict',dpresets)
+hub.get_presets() # display a table of the presets
+```
+
+```python
+lsupp = hub.get_supplements('list') # Return a list of the supplements
+print('preset list',presets)
+dsupp = hub.get_supplements('dict') # Return a dictionary of the supplements
+print('preset dictionnary',presets)
+hub.get_supplements() # display a table of the supplements
+```
+
+### dfields
+
+dfields is where all the fields properties of the model, digested by the hub, are located. It is a dictionnary of a dictionnary architecture: the first level of dfields is fields names, then their attributes, such as their value, definition and so on. 
+
+the keys are: 
+* `eqtype` type of equation ['differential', 'statevar', 'None']
+* `func` the python logic that is used to calculate the value
+* `source_exp` A string version of the solved equation
+* `com` a comment explaining the python function
+* `definition` the definition of the field
+* `units` the unit of the field ( years, humans, meters...) in latex formalism
+* `symbol` a latex symbol that represent the field
+* `group` a classification that helps looking
+* `value` a numpy tensor that keep all values (see the corresponding section) 
+* `isneeded` Is the field required to calculate the dynamics
+* `size` a list of two field that are used to know the multisectoral size of this one
+* `multisect` a flag that tell if the field need all its dimensions
+* `kargs`  
+* `args`  
+* `minmax` 
+
+When a new analysis is done with the hub, a new category will appear for each fields in `dfields`. 
+We recommend building your own tools (plot, analyses, etc) with dfields as the input, you'll have everything you need !
+
+```python
+R = hub.get_dfields()
+print('the available fields are :',R.keys())
+x = R['x']
+print('the keys of the field x are :',x.keys())
+```
+```
+the available fields are : dict_keys(['x', 'y', 'z', 'distance1', 'distance2', 'lor_sigma', 'lor_rho', 'lor_beta', 'Tsim', 'Tini', 'dt', 'nx', 'nr', 'Nprod', '__ONE__', 'time', 'nt'])
+the keys of the field x are : dict_keys(['func', 'com', 'definition', 'units', 'initial', 'eqtype', 'size', 'value', 'minmax', 'symbol', 'group', 'multisect', 'kargs', 'args', 'source_exp', 'isneeded'])
+```
+
+you can filter `get_dfields` to get only the fields corresponding to your criteria. 
+
+```python
+Rdiff = hub.get_dfields(eqtype=['differential']) # You only get differential equations
+print('Eqtype differential',Rdiff.keys())
+Rdiff2 = hub.get_dfields(eqtype='statevar') # You get state variables
+print('Eqtype differential',Rdiff2.keys())
+```
+```
+Eqtype differential dict_keys(['x', 'y', 'z', 'time'])
+Eqtype differential dict_keys(['distance1', 'distance2'])
+```
+
+#### Getting fields according to criteria
+
+It can be useful to have directly a field classification: `get_dfields_as_reverse_dict` is doing so. use `crit` to choose the classification type, and you can add criteria after
+```python
+Rclas =hub.get_dfields_as_reverse_dict(   # Return a dictionnary with the list of outputs for each input
+                                   crit='units', # classified by units
+                                   eqtype=['differential', 'statevar'] # only eqtype differential and statevar are kept
+                                    ) # only eqtype differential and statevar are kept
+for k in Rclas.keys():
+    print(k,Rclas[k].keys())
+```
+```
+ dict_keys(['x', 'y', 'z'])
+y dict_keys(['time'])
+undefined dict_keys(['distance1', 'distance2'])
+```
+
+```python
+Rclas = hub.get_dfields_as_reverse_dict(crit='eqtype') # classified by eqtypes
+for k in Rclas.keys():
+    print(k,Rclas[k].keys())
+```
+```
+differential dict_keys(['x', 'y', 'z', 'time'])
+size dict_keys(['nx', 'nr', 'Nprod'])
+None dict_keys(['lor_sigma', 'lor_rho', 'lor_beta', 'Tsim', 'Tini', 'dt', '__ONE__'])
+statevar dict_keys(['distance1', 'distance2'])
+parameter dict_keys(['nt'])
 ```
