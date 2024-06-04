@@ -16,4 +16,4 @@
 * Some descriptions of [advanced methods can be found here](https://github.com/DaluS/CHIMES/wiki/Advanced-methods)
 * To write a model file, the syntax is [described here](https://github.com/DaluS/CHIMES/wiki/Model-files) 
 
-More to come soon !
+More to come soon!
