@@ -417,6 +417,7 @@ Will typically have as output
  'reinterpolated': False}
 ```
 
+other to consider are
 ```python
 hub.dfunc_order # all the order of variable resolutions
 hub.dmisc # miscelaneous information
