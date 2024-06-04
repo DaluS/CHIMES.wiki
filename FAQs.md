@@ -67,8 +67,27 @@ Parameters bypass the time evolution dimension.
 
 ![image](https://github.com/DaluS/CHIMES/assets/11523050/1c4b7ae4-e0b8-4b77-b209-39c0b5ff8211)
 
+## When does it outperform other libraries ?
 
+There are two moments in which CHIMES makes your work much less tedious: 
 
+1. Parallel calculations or tensor dynamics: running 1000 systems in parallel, just multiply by 4 the computation time 
+
+```python
+for nx in [1,10,100,1000,10000]:
+    hub=chm.Hub('GK',verb=False)
+    hub.set_fields(nx=nx,verb=False)
+    t1=time.time()
+    hub.run(verb=0)
+    print(f'Time taken for {nx} systems in parallel: {(time.time()-t1):.4f} seconds')
+```
+```
+Time taken for 1 system in parallel: 0.2905 seconds
+Time taken for 10 systems in parallel: 0.2978 seconds
+Time taken for 100 systems in parallel: 0.4072 seconds
+Time taken for 1000 systems in parallel: 0.8249 seconds
+Time taken for 10000 systems in parallel: 5.3870 seconds
+```
 ## What license is used? 
 
 The [MIT License](https://github.com/DaluS/CHIMEs?tab=MIT-1-ov-file) is a permissive open-source license widely used for software projects. It allows users to freely use, modify, distribute, and sublicense the software. Users must only include the original copyright notice and license disclaimer in their derivative works. The MIT License is highly compatible with other licenses, making it suitable for commercial and non-commercial projects. It provides developers with the flexibility to use the software in various ways while ensuring a level of legal protection and clarity for all parties involved.
