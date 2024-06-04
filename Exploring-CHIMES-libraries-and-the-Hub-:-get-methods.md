@@ -341,6 +341,7 @@ y dict_keys(['time'])
 undefined dict_keys(['distance1', 'distance2'])
 ```
 
+another example
 ```python
 Rclas = hub.get_dfields_as_reverse_dict(crit='eqtype') # classified by eqtypes
 for k in Rclas.keys():
@@ -352,4 +353,22 @@ size dict_keys(['nx', 'nr', 'Nprod'])
 None dict_keys(['lor_sigma', 'lor_rho', 'lor_beta', 'Tsim', 'Tini', 'dt', '__ONE__'])
 statevar dict_keys(['distance1', 'distance2'])
 parameter dict_keys(['nt'])
+```
+
+#### Multi-region, Multi-agent, Multi-sector dimensions 
+
+When you deal with multiple regions, coupling between dimensions, and multiple agents, you need to see which fields have different tensorial dimensions:
+* `hub.get_dimensions()`  Give the different dimensions used in the model 
+* `hub.get_multisectoral()` Give the dimensions of each field
+
+```python
+hub.get_dimensions()
+```
+
+```
+|       | definition                       |   size | named list   | Impact in the model                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|:------|:---------------------------------|-------:|:-------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Nprod | Name of productive sectors       |      1 | ['MONO']     | ['D', 'V', 'K', 'p', [...], 'Cpond'] |
+| nx    | Number of system in parrallel    |      1 | ['']         | All fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| nr    | Number of regions interconnected |      1 | ['']         | All fields                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 ```
