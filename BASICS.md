@@ -1,26 +1,23 @@
 You can check [this file](https://github.com/DaluS/CHIMES/blob/devel/docs/Tutorials/00_Condensed_Tutorial.ipynb), which is the `.ipynb` version of it! 
-It will have a much better output format with interactive tables and graphs. 
+You will thus be able to see the output.
 
-**The rendered output in this document is an example of what you can have. It will depend on the library content when you load it. 
 
-## get methods
+## Finding an existing model
 
-Chimes (chm) has multiple methods to explore what is available. Typically with `get_available` methods (use tab or ? to have more information)
+Chimes (chm) has multiple methods to explore what is available. Typically with `get_available` methods (use tab or ? to have more information, each method has typically additional methods for more precise queries)
 
 
 ```python
-chm.get_available_models() # List of available models
+chm.get_available_models() # Display all the available models, with where they are, short documentation, their keywords, preset values
 ```
 
 ```python
-chm.get_model_documentation('Lorenz_Attractor') # more documentation
+chm.get_model_documentation(MODELNAME) # Give you the full documentation of a model that is available.
 ```
 
+## Interacting with a model
 
-
-## Hub to load a model
-
-The Hub is the object to manipulate a model (equations, presets, plots associated to it...)
+The Hub is the object to manipulate a model (equations, presets, plots associated to it...), 
 
 
 ```python
