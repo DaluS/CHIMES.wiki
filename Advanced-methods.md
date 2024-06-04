@@ -1,6 +1,8 @@
+# Sensitivity analysis
+
 ## CHIMES distribution generation
 
-With CHIMES, running not one but many systems in parallel with distributions of values instead of one is easy. CHIMES integrates distribution generation in a practical format with `chm.generate_dic_distribution`. 
+With CHIMES, running not one but many systems in parallel with distributions of values instead of one is easy. CHIMES integrates distribution generation practically with `chm.generate_dic_distribution`. 
 
 ```python
 Tests = {'log': {'mu': .5,
@@ -131,3 +133,29 @@ OUT = hub.calculate_sensitivity(
 chm.Plots.Showsensitivity(OUT,['omega','employment','d']) # Show the output of the sensitivity analysis for the variables omega, d, Y
 ```
 ![image](https://github.com/DaluS/CHIMES/assets/11523050/7f6a28d9-57ab-4304-96f1-8cc814b4bcf1)
+
+# Fragmented runs
+
+It is possible to start a run with certain parameters, then change the values and continue the simulation. 
+This method is practical to: 
+* Simulate shocks, random or not
+* Place the user as a politician who can choose politics based on the system's state every N years and see the outcome.
+
+To do so: 
+* Do a run with an explicit number of steps
+* Change the value using `set_fields` with `noreset=True`
+* Continue your run; if you do not precise the number of steps, it will go until the end
+
+```python
+hub=chm.Hub('GK')
+hub.run(steps=500,verb=False)
+R=hub.get_dfields()
+delta=R['delta']['value'][0,0,0,0]
+hub.set_fields(**{'delta':delta*10},noreset=True)
+hub.run()
+hub.plot(filters_units=['','Units','y'],separate_variables={'':['pi','kappa']},title='depreciation shock')
+chm.Plots.XYZ(hub,'employment','omega','d')
+```
+![image](https://github.com/DaluS/CHIMES/assets/11523050/acf5982c-e494-4783-a003-9e64125b710f)
+![image](https://github.com/DaluS/CHIMES/assets/11523050/de57f154-a77e-496e-a66f-25bbd181e81f)
+
