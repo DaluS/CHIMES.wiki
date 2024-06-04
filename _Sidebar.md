@@ -1,14 +1,16 @@
-**Main Pages**
+**Home Pages**
 
 * [Home](https://github.com/DaluS/CHIMES/wiki)
 * [Faqs](https://github.com/DaluS/CHIMES/FAQs)
 * [Readme](https://github.com/DaluS/CHIMES/blob/devel/README.md)
 
+**Main Pages**
+
 * [Installation] (https://github.com/DaluS/CHIMES/wiki/Installation)
 * [Basics](https://github.com/DaluS/CHIMES/wiki/BASICS)
 * [Exploration](https://github.com/DaluS/CHIMES/wiki/Exploring-CHIMES-libraries-and-the-Hub-%3A-get-methods)
 * [Plots](https://github.com/DaluS/CHIMES/wiki/Plots)
-* Some descriptions of [Advanced Methods can be found here](https://github.com/DaluS/CHIMES/wiki/Advanced-methods)
+* [Advanced Methods](https://github.com/DaluS/CHIMES/wiki/Advanced-methods)
 * [Model Formalism](https://github.com/DaluS/CHIMES/wiki/Model-files)
 
 **CHIMES files**
