@@ -15,7 +15,7 @@
     - [Multi-region, Multi-agent, Multi-sector dimensions](#multi-region-multi-agent-multi-sector-dimensions)
     - [Getting values in most cases](#getting-values-in-most-cases)
       - [Dataframe approach](#dataframe-approach)
-    - [Decorators](#decorators)
+  - [Decorators](#decorators)
 
 
 ## CHM get 
