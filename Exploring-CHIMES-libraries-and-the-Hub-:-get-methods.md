@@ -251,6 +251,7 @@ distance2          np.sqrt((x+np.sqrt(lor_beta*(lor_rho-1)))**2 + (y+np.sqrt(lor
 ==============================
 ```
 
+
 #### Field properties
 
 `hub.get_fieldproperties` also allows you to create a data frame version and search the system when using tables. 
@@ -295,23 +296,46 @@ print('preset dictionnary',presets)
 hub.get_supplements() # display a table of the supplements
 ```
 
-### dfields
+### Accessing data with get_dfields()
 
-dfields is where all the fields properties of the model, digested by the hub, are located. It is a dictionnary of a dictionnary architecture: the first level of dfields is fields names, then their attributes, such as their value, definition and so on. 
+`R= get_dfields()` give you access to the data structure inside the hub. 
+If you need to construct elaborate calculations, it is the input you
+ in consequence :
+* if you want the field `field` value at time iteration **a**, on parrallel system **b**, on region **c**, between sector **d** and **e**, you want (a,b,c,d,e can be numpy arrays of integers)
+`R[field]['value'][a,b,c,d,e]`
+* If you have a monosectoral system with only one region, one parrallel system, and you want all the time values :
+`R[field]['value'][:,0,0,0,0]`
+
+CHIMES uses numerical fields but are not from the model directly. Their are used to control : 
+* `Tsim`: the duration of the simulation
+* `Tini`: the initial time value
+* `dt`: the timestep of the resolution
+* `nx`: the number of system in parrallel 
+* `nr`: the number of regions (can be a list of names)
+use `hub.set_fields()` to change their value !
+
+The following fields cannot be modified
+* `__ONE__` : placeholder for monosectoral sizes
+* `time` : consequence of `Tsim,Tini,dt`
+* `nt` : consequence of `Tsim,dt`
+
+#### dfields
+
+Fields is where all the model's field properties, digested by the hub, are located. It is a dictionary of a dictionary architecture: the first level of fields is field names, followed by their attributes, such as their value, definition, etc. 
 
 the keys are: 
 * `eqtype` type of equation ['differential', 'statevar', 'None']
-* `func` the python logic that is used to calculate the value
+* `func` the Python logic that is used to calculate the value
 * `source_exp` A string version of the solved equation
-* `com` a comment explaining the python function
+* `com` a comment explaining the Python function
 * `definition` the definition of the field
 * `units` the unit of the field ( years, humans, meters...) in latex formalism
-* `symbol` a latex symbol that represent the field
-* `group` a classification that helps looking
-* `value` a numpy tensor that keep all values (see the corresponding section) 
+* `symbol` a latex symbol that represents the field
+* `group` is a field name classification by the library
+* `value` a numpy tensor that keeps all values (see the corresponding section) 
 * `isneeded` Is the field required to calculate the dynamics
-* `size` a list of two field that are used to know the multisectoral size of this one
-* `multisect` a flag that tell if the field need all its dimensions
+* `size` is a list of two fields that are used to know the multisectoral size of this one
+* `multisect` a flag that tells if the field needs all its dimensions
 * `kargs`  
 * `args`  
 * `minmax` 
@@ -403,10 +427,9 @@ values = hub.get_dvalues(idx=0,         # By default idx=0
                          Region=0,      # By default region=0
                          params=False   # If True, return parameters too, otherwise only time evolving quantities
                          )
-print('type',type(values))
-for k,v in values.items():
-    print(k,np.shape(v))
 ```
+
+
 
 ##### Dataframe approach
 
@@ -436,7 +459,7 @@ Will typically have as output
  'reinterpolated': False}
 ```
 
-other to consider are
+others to consider are:
 ```python
 hub.dfunc_order # all the order of variable resolutions
 hub.dmisc # miscelaneous information
