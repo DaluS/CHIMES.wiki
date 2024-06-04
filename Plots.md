@@ -61,6 +61,9 @@ hub.get_Network() # Will display the network with all fields that are not auxili
 # hub.get_Network(params=False) # Will remove the parameters
 ```
 
+![image](https://github.com/DaluS/CHIMES/assets/11523050/ee749fd6-86ad-4225-afe0-f1e308532c4a)
+
+
 ## <a id='toc1_3_'></a>[Implict plot access: hub.plot, hub.plot_preset, hub.supplements...](#toc0_)
 
 * You can access the time evolution of all variables simply through `hub.plot()`, called `chm.Plots.byunits()`, which is the first good approach to your results. You can customize the plots with the same methods as the original plot
