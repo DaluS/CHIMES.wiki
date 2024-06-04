@@ -39,6 +39,8 @@ use chm.get_plot_documentation(plotname) for full docstring
 | cycles_characteristics | Plot the frequency and harmonicity characteristics for each cycle found in the system.                                                               | (hub, xaxis='omega', yaxis='employment', ref='employment', type1='frequency', normalize=False, Region=0, title='', returnFig=False)                                                                                                                                      |
 | nyaxis                 | Create a Plotly figure with multiple y-axes for a CHIMES simulation. It is a practical way to display variables that have different units or scales. | (hub, y: List[List[str]] = [[]], x: str = 'time', log: Union[str, List[str]] = 'linear', idx: Union[str, int] = 0, Region: Union[str, int] = 0, tini: int = False, tend: int = False, title: str = '', lw: float = 2, sensitivity: bool = True, returnFig: bool = False) |
 | repartition            | Temporal visualization of a composition, recommended for use on stock-flow consistency and budget repartition.                                       | (hub, keys: list, sector='', sign='+', ref='', stock=False, refsign='+', removetranspose=False, title='', idx=0, Region=0, tini=False, tend=False, returnFig=False)                                                                                                      |
+
+
 ![image](https://github.com/DaluS/CHIMES/assets/11523050/df4347d1-2757-4224-8566-786bab84b6d9)
 
 
