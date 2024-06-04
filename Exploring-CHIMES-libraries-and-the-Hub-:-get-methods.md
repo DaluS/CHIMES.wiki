@@ -1,3 +1,22 @@
+- [CHM get](#chm-get)
+  - [Models](#models)
+  - [Fields](#fields)
+  - [Config](#config)
+  - [Plots](#plots)
+  - [Functions](#functions)
+  - [Operators](#operators)
+- [Hub](#hub)
+    - [Summary](#summary)
+    - [Field properties](#field-properties)
+    - [Field properties, as a network](#field-properties-as-a-network)
+    - [See the presets and supplements](#see-the-presets-and-supplements)
+  - [dfields](#dfields)
+    - [Getting fields according to criteria](#getting-fields-according-to-criteria)
+    - [Multi-region, Multi-agent, Multi-sector dimensions](#multi-region-multi-agent-multi-sector-dimensions)
+    - [Getting values in most cases](#getting-values-in-most-cases)
+      - [Dataframe approach](#dataframe-approach)
+    - [Decorators](#decorators)
+
 
 ## CHM get 
 
