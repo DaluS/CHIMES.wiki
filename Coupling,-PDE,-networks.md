@@ -1,0 +1,32 @@
+# Introduction
+
+As you have seen [before], CHIMES is manipulating behind each symbolic field (Temperature, GDP, prices...) a tensor. 
+Numerically, they are always of the following structure: 
+
+1. Time (for each time step)
+2. Parrallel (for uncertainty, sensitivity, and multiple values without interaction)
+3. Region (when you have multiple fixed locations)
+4. Vector (when you have multiple agents)
+5. Coupling (when multiple agents are coupled)
+
+They allow tensoral calculation, a method that allows coupling between them at a very low numerical cost, and even lower conceptual cost: as long as you do not use them, you can do everything without added complexity. 
+
+
+### What a tensor dynamics mean ? 
+
+Tensor is, in a nutshell, the generalization of considering elements with more dimensions. Typically, a scalar is a tensor of dimension 0, a vector a tensor of dimension 1, a matrix 2 and so on. 
+Tensor dynamics means that the state of your system is described with a tensor (or an ensemble of tensors) and the evolution of each will depends of other elements from the tensors than its own line. If only elements for its coordinate are used, it's parrallel computing. 
+
+Tensor dynamics is interesting for: 
+* parrallel computing/broadcasting approaches (as seen before)
+* coupling elements and interaction between components of a same field
+
+By abuse of vocabulary, we will call multisectoral/multi-agents any field that has more than one element on the fourth (vector) or fifth (coupling) component
+
+## Partial differential equations as tensor dynamics 
+
+A very classic problem in physics is diffusion. There is a concentration field $C(\mathbf{x},t)$ with value varying on space $\mathbf{x}$ position and time. For practicality we drop the $(\mathbf{x},t)$ dependency. It can be written as: 
+
+$\dfrac{\partial C}{\partial t} = - \dfrac{\partial}{{\partial x^2} \left( D \dfrac{\partial^2 C}{\partial x^2} \right)$ 
+
+$\dfrac{\partial C}{\partial t} = -D \dfrac{\partial^2 C}{\partial x^2}$ 
