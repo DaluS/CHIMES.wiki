@@ -58,7 +58,19 @@ The system can now be written as:
 
 $\dfrac{\partial C}{\partial t} = - \vec{\nabla}.(D  \overrightarrow{\nabla C}) $ or if D is uniform in space
  
-$\dfrac{\partial C}{\partial t} = - \nabla^2 C $ 
+$\dfrac{\partial C}{\partial t} = - D \nabla^2 C $ 
 
 
 Consequently, spatial PDE can be seen as the dynamics between a field (here $C$) and a coupling operator $\nabla$. 
+
+### From $\nabla$ to matrix operations: finite differences
+
+The numerical resolution of PDE never entirely solves a system spatially. We discretize space, the same way we do for time. Consequently, we introduce a spatial grid and calculate spatial values at the node of the grid.
+
+Let's say we have N dots to cover space; we now have $\forall i \in N$, $x\to x_i$, $y\to y_i$ , $C(t) \to C_i(t)$. We arrange that into vectors typically : 
+
+$C= \begin{pmatrix} C_1 \\ C_2 \\ ... \\ C_N \end{pmatrix}$
+
+$x= \begin{pmatrix} x_1 \\ x_2 \\ ... \\ x_N \end{pmatrix}$
+
+
