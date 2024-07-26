@@ -117,7 +117,7 @@ To expand it as a network, we construct matrices $K$ and $L0$ that represent all
 In consequence, the dynamics is : 
 $$\dot{v}^x_i = - \sum_j k_{ij} (dist(x_i,x_j)-L0_{ij}) cos(\theta_i) $$
 
-With $dist(x_i,x_j)= ((x_i - x_j )**2 + (y_i - y_j )**2)**{1/2}$ and $\theta_{ij} = atan( (y_i-y_j) / (x_i-x_j))$
+With $dist(x_i,x_j)= ((x_i - x_j )**2 + (y_i - y_j )^2)^{1/2}$ and $\theta_{ij} = atan( (y_i-y_j) / (x_i-x_j))$
 
 
 
