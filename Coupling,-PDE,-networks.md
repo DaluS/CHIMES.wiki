@@ -25,8 +25,19 @@ By abuse of vocabulary, we will call multisectoral/multi-agents any field that h
 
 ## Partial differential equations as tensor dynamics 
 
-A very classic problem in physics is diffusion. There is a concentration field $C(\mathbf{x},t)$ with value varying on space $\mathbf{x}$ position and time. For practicality we drop the $(\mathbf{x},t)$ dependency. It can be written as: 
+A very classic problem in physics is diffusion. There is a concentration field $C(\mathbf{x},t)$ with value varying on space $\mathbf{x}$ position and time. For practicality, we drop the $(\mathbf{x},t)$ dependency. The general structure is:
 
-$\dfrac{\partial C}{\partial t} = - \dfrac{\partial}{{\partial x^2} \left( D \dfrac{\partial^2 C}{\partial x^2} \right)$ 
+
+$\dfrac{\partial C}{\partial t} = - \vec{div}.(D  \vec{grad C} $ 
+
+It can be written in one dimension as: 
+
+$\dfrac{\partial C}{\partial t} = - \dfrac{\partial}{\partial x} \left( D \dfrac{\partial^2 C}{\partial x^2} \right)$ 
 
 $\dfrac{\partial C}{\partial t} = -D \dfrac{\partial^2 C}{\partial x^2}$ 
+
+Often, we use the spatial operator nabla $\nabla$ to represent the spatial operator. 
+
+$\vec{\nabla}=\frac{\partial}{\partial x}\vec{u_x} + \frac{\partial}{\partial y}\vec{u_y} + \frac{\partial}{\partial z}\vec{u_z}$
+
+In consequence, the classical operators can be written as: 
