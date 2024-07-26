@@ -48,3 +48,7 @@ $\vec{div}\vec{A}= \vec{\nabla}\cdot\vec{A}
 ={{\partial A_x} \over \partial x}
 +{{\partial A_y}\over \partial y}
 +{{\partial A_z} \over \partial z}$
+
+$\vec{Rot}(\vec{A}) =\vec{\nabla} \times \vec{A} = \bigg(\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\partial z}\bigg)\vec{u_x} + \bigg(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}\bigg)\vec{u_y}+\bigg(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\bigg)\vec{u_z}$
+
+$\Delta \phi = \nabla^2 \phi = \vec{\nabla} \cdot (\vec{\nabla} \phi) = \Delta\phi = \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} + \frac{\partial^2\phi}{\partial z^2}$
