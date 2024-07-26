@@ -25,10 +25,10 @@ By abuse of vocabulary, we will call multisectoral/multi-agents any field that h
 
 ## Partial differential equations as tensor dynamics 
 
-A very classic problem in physics is diffusion. There is a concentration field $C(\mathbf{x},t)$ with value varying on space $\mathbf{x}$ position and time. For practicality, we drop the $(\mathbf{x},t)$ dependency. The general structure is:
+A very classic problem in physics is diffusion. There is a concentration field $C(\mathbf{x},t)$ with value varying on space $\mathbf{x}$ position and time. We drop the $(\mathbf{x},t)$ dependency for practicality. The general structure is:
 
 
-$\dfrac{\partial C}{\partial t} = - \vec{div}.(D  \vec{grad C} $ 
+$\dfrac{\partial C}{\partial t} = - \vec{div}.(D  \overrightarrow{grad C}) $ 
 
 It can be written in one dimension as: 
 
@@ -40,4 +40,11 @@ Often, we use the spatial operator nabla $\nabla$ to represent the spatial opera
 
 $\vec{\nabla}=\frac{\partial}{\partial x}\vec{u_x} + \frac{\partial}{\partial y}\vec{u_y} + \frac{\partial}{\partial z}\vec{u_z}$
 
-In consequence, the classical operators can be written as: 
+In consequence, the classical operators can be written as:
+
+$\overrightarrow{grad \phi}=\vec{\nabla} \phi = \frac{\partial\phi}{\partial x} \vec{u_x} + \frac{\partial\phi}{\partial y} \vec{u_y} + \frac{\partial\phi}{\partial z} \vec{u_z}$ 
+
+$\vec{div}\vec{A}= \vec{\nabla}\cdot\vec{A}
+={{\partial A_x} \over \partial x}
++{{\partial A_y}\over \partial y}
++{{\partial A_z} \over \partial z}$
