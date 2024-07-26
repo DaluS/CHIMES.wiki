@@ -108,11 +108,11 @@ This can be illustrated in [this model file](https://github.com/DaluS/CHIMES/blo
 
 ## Matrix and networks
 
-PDE can be seen as a particular case of network dynamics in which each node is connected to its neighbour. A complementary example can be explored through a Network of springs. We consider $N$ nodes of mass $m_i$, with position $x_i,y_i$ and speed $v^x_i,v^y_i$, connected by a network of springs. 
+PDE can be seen as a particular case of network dynamics in which each node is connected to its neighbour. A complementary example can be explored through a Network of springs. We consider $N$ nodes of mass $m_i$, with position $x_i,y_i$ and speed $v^x_i,v^y_i$, connected by a network of springs as in [this model](https://github.com/DaluS/CHIMES/blob/CHIMESCHIMES/models/_model_Spring_Network.py). 
 
-Typically, the dynamics of one spring is \dot{\vec{v}} = -k (dist-l_0)\vec{u}$ where $dist$ is the length of the spring, and u the length. 
+Typically, the dynamics of one spring is $\dot{\vec{v}} = -k (dist-l_0)\vec{u}$ where $dist$ is the length of the spring, and u the length. 
 
-To expand it as a network, we construct matrices $K$ and $L0$ that represent all nodes simultaneously. If there is a spring of stiffness k and length l0 between i and j, then $K_{ij}=K_{ji}=k$, $L0_{ij}=L0_{ji}=l0$. 
+To expand it as a network, we construct matrices $K$ and $L0$ representing all nodes simultaneously. If there is a spring of stiffness k and length l0 between i and j, then $K_{ij}=K_{ji}=k$, $L0_{ij}=L0_{ji}=l0$. 
 
 In consequence, the dynamics is : 
 $$\dot{v}^x_i = - \sum_j k_{ij} (dist(x_i,x_j)-L0_{ij}) cos(\theta_i) $$
