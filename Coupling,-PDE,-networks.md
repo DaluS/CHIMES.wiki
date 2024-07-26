@@ -25,6 +25,7 @@ By abuse of vocabulary, we will call multisectoral/multi-agents any field that h
 
 ## Partial differential equations as tensor dynamics 
 
+### Nabla $\nabla$ and PDE
 A very classic problem in physics is diffusion. There is a concentration field $C(\mathbf{x},t)$ with value varying on space $\mathbf{x}$ position and time. We drop the $(\mathbf{x},t)$ dependency for practicality. The general structure is:
 
 
@@ -52,3 +53,12 @@ $\vec{div}\vec{A}= \vec{\nabla}\cdot\vec{A}
 $\vec{Rot}(\vec{A}) =\vec{\nabla} \times \vec{A} = \bigg(\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\partial z}\bigg)\vec{u_x} + \bigg(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}\bigg)\vec{u_y}+\bigg(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\bigg)\vec{u_z}$
 
 $\Delta \phi = \nabla^2 \phi = \vec{\nabla} \cdot (\vec{\nabla} \phi) = \Delta\phi = \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} + \frac{\partial^2\phi}{\partial z^2}$
+
+The system can now be written as: 
+
+$\dfrac{\partial C}{\partial t} = - \vec{\nabla}.(D  \overrightarrow{\nabla C}) $ or if D is uniform in space
+ 
+$\dfrac{\partial C}{\partial t} = - \nabla^2 C $ 
+
+
+Consequently, spatial PDE can be seen as the dynamics between a field (here $C$) and a coupling operator $\nabla$. 
